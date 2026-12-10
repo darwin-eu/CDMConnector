@@ -121,7 +121,7 @@ cdm
 #> • other tables: -
 cdm$observation_period
 #> # A query:  ?? x 5
-#> # Database: DuckDB 1.5.2 [root@Darwin 24.6.0:R 4.6.0//private/var/folders/wm/s6fjrtt53ld72z03p47nkdvr0000gn/T/RtmpPs0LBH/file4e060cc5c06.duckdb]
+#> # Database: DuckDB 1.5.2 [root@Darwin 27.2.0:R 4.6.0//private/var/folders/wm/s6fjrtt53ld72z03p47nkdvr0000gn/T/Rtmpgd8gSC/file2b3e231d1a92.duckdb]
 #>    observation_period_id person_id observation_period_s…¹ observation_period_e…²
 #>                    <int>     <int> <date>                 <date>                
 #>  1                     6         6 1963-12-31             2007-02-06            
@@ -261,16 +261,16 @@ cdm$condition_occurrence %>%
 #> # A tibble: 113 × 2
 #>    concept_name                                                                n
 #>    <chr>                                                                   <dbl>
-#>  1 Acetaminophen 325 MG / Hydrocodone Bitartrate 7.5 MG Oral Tablet          305
-#>  2 Penicillin V Potassium 250 MG Oral Tablet                                1666
-#>  3 Methylphenidate Hydrochloride 20 MG Oral Tablet                            63
-#>  4 Amoxicillin 500 MG Oral Tablet                                            246
-#>  5 Warfarin Sodium 5 MG Oral Tablet                                          135
-#>  6 remifentanil                                                               16
-#>  7 Piperacillin 4000 MG / tazobactam 500 MG Injection                         35
-#>  8 {28 (Norethindrone 0.35 MG Oral Tablet) } Pack [Jolivette 28 Day]          12
-#>  9 Lorazepam 2 MG/ML Injectable Solution                                       1
-#> 10 {7 (Inert Ingredients 1 MG Oral Tablet) / 21 (Mestranol 0.05 MG / Nore…   997
+#>  1 {7 (Inert Ingredients 1 MG Oral Tablet) / 21 (Mestranol 0.05 MG / Nore…   997
+#>  2 Haemophilus influenzae type b vaccine, PRP-OMP conjugate                 1295
+#>  3 Ibuprofen 100 MG Oral Tablet                                              360
+#>  4 Naproxen 500 MG Oral Tablet                                                18
+#>  5 {24 (drospirenone 3 MG / Ethinyl Estradiol 0.02 MG Oral Tablet) / 4 (I…     6
+#>  6 1 ML medroxyprogesterone acetate 150 MG/ML Injection                       53
+#>  7 {7 (Ethinyl Estradiol 0.01 MG Oral Tablet) / 84 (Ethinyl Estradiol 0.0…     6
+#>  8 Aspirin 81 MG Oral Tablet                                                4305
+#>  9 Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / dox…  1934
+#> 10 Naproxen sodium 220 MG Oral Tablet                                       1120
 #> # ℹ 103 more rows
 ```
 
@@ -388,19 +388,19 @@ drugs %>% show_query()
 
 drugs
 #> # A query:  ?? x 11
-#> # Database: DuckDB 1.5.2 [root@Darwin 24.6.0:R 4.6.0//private/var/folders/wm/s6fjrtt53ld72z03p47nkdvr0000gn/T/RtmpPs0LBH/file4e060cc5c06.duckdb]
+#> # Database: DuckDB 1.5.2 [root@Darwin 27.2.0:R 4.6.0//private/var/folders/wm/s6fjrtt53ld72z03p47nkdvr0000gn/T/Rtmpgd8gSC/file2b3e231d1a92.duckdb]
 #>    drug_concept_id     n concept_name   domain_id vocabulary_id concept_class_id
 #>              <int> <dbl> <chr>          <chr>     <chr>         <chr>           
-#>  1        40162522   305 Acetaminophen… Drug      RxNorm        Clinical Drug   
-#>  2        19133873  1666 Penicillin V … Drug      RxNorm        Clinical Drug   
-#>  3        40236446    63 Methylphenida… Drug      RxNorm        Clinical Drug   
-#>  4        19073188   246 Amoxicillin 5… Drug      RxNorm        Clinical Drug   
-#>  5        40163554   135 Warfarin Sodi… Drug      RxNorm        Clinical Drug   
-#>  6        19016749    16 remifentanil   Drug      RxNorm        Ingredient      
-#>  7        46275444    35 Piperacillin … Drug      RxNorm        Clinical Drug   
-#>  8        19129144    12 {28 (Norethin… Drug      RxNorm        Branded Pack    
-#>  9        19057271     1 Lorazepam 2 M… Drug      RxNorm        Clinical Drug   
-#> 10        19128065   997 {7 (Inert Ing… Drug      RxNorm        Branded Pack    
+#>  1        19077572    83 Galantamine 4… Drug      RxNorm        Clinical Drug   
+#>  2        43012754    29 Levonorgestre… Drug      RxNorm        Clinical Drug   
+#>  3        19133679     4 {28 (Norethin… Drug      RxNorm        Branded Pack    
+#>  4        40162522   305 Acetaminophen… Drug      RxNorm        Clinical Drug   
+#>  5        19133873  1666 Penicillin V … Drug      RxNorm        Clinical Drug   
+#>  6        40236446    63 Methylphenida… Drug      RxNorm        Clinical Drug   
+#>  7        19073188   246 Amoxicillin 5… Drug      RxNorm        Clinical Drug   
+#>  8        40163554   135 Warfarin Sodi… Drug      RxNorm        Clinical Drug   
+#>  9        19016749    16 remifentanil   Drug      RxNorm        Ingredient      
+#> 10        46275444    35 Piperacillin … Drug      RxNorm        Clinical Drug   
 #> # ℹ more rows
 #> # ℹ 5 more variables: standard_concept <chr>, concept_code <chr>,
 #> #   valid_start_date <date>, valid_end_date <date>, invalid_reason <chr>
@@ -559,16 +559,16 @@ cdmFlatten(cdm_pneumonia,
 #> # A tibble: 3,892 × 8
 #>    person_id observation_concept_id start_date end_date   type_concept_id domain
 #>        <int>                  <int> <date>     <date>               <int> <chr> 
-#>  1      2739                3006322 1995-04-05 1995-04-05            5001 measu…
-#>  2       419                3051031 1913-09-22 1913-09-22            5001 measu…
-#>  3         2                3006322 1985-07-26 1985-07-26            5001 measu…
-#>  4         2                3049273 1993-03-29 1993-03-29            5001 measu…
-#>  5      1954               40758406 2003-03-09 2003-03-09            5001 measu…
-#>  6      1954                3051031 2003-02-07 2003-02-07            5001 measu…
-#>  7      5081                3006322 1954-03-09 1954-03-09            5001 measu…
-#>  8      2801                3006322 1926-04-30 1926-04-30            5001 measu…
-#>  9      4532                4024958 1911-04-27 1911-04-27            5001 measu…
-#> 10      3504                3006322 1931-04-04 1931-04-04            5001 measu…
+#>  1      2821                3051031 1921-08-30 1921-08-30            5001 measu…
+#>  2      1359                3006322 1961-06-02 1961-06-02            5001 measu…
+#>  3      1162               40766240 1963-02-18 1963-02-18            5001 measu…
+#>  4       550                3006322 1964-09-10 1964-09-10            5001 measu…
+#>  5      4532                4052083 1949-03-04 1949-03-04            5001 measu…
+#>  6      1496                3006322 1971-03-06 1971-03-06            5001 measu…
+#>  7      2545                3006322 1973-08-11 1973-08-11            5001 measu…
+#>  8      2333                3051031 1921-08-30 1921-08-30            5001 measu…
+#>  9       550                4052083 1975-12-14 1975-12-14            5001 measu…
+#> 10      1847                3006322 1922-02-18 1922-02-18            5001 measu…
 #> # ℹ 3,882 more rows
 #> # ℹ 2 more variables: observation_concept_name <chr>, type_concept_name <chr>
 ```

@@ -28,7 +28,11 @@
 #'   included in the CDM object.
 #' @param cdmVersion The version of the OMOP CDM. Can be "5.3", "5.4", "5.5" or
 #' NULL (default). If NULL we will attempt to automatically determine the cdm
-#' version using the cdm_source table and heuristics.
+#' version using the cdm_source table and heuristics before selecting tables.
+#' If the structure is ambiguous, uses the earliest version that introduced
+#' the newest discovered OMOP table, or "5.3" if no tables identify a later
+#' version. Set this explicitly when the cdm_source version is missing and the
+#' inferred version is not correct.
 #' @param cdmName The name of the CDM. If NULL (default) the cdm_source_name
 #'.  field in the CDM_SOURCE table will be used.
 #' @param achillesSchema An optional schema in the CDM database
@@ -169,12 +173,45 @@ cdmFromCon <- function(con,
   src <- dbSource(con = con, writeSchema = writeSchema)
   con <- attr(src, "dbcon")
 
-  # read omop tables
-  tableCdmVersion <- if (is.null(cdmVersion)) "5.3" else cdmVersion
+  # Discover tables across versions before guessing the version: restricting the
+  # candidates to 5.3 here would hide tables introduced in later versions.
+  dbTables <- listTables(con, schema = cdmSchema)
+  vocabularyDbTables <- if (identical(vocabularySchema, cdmSchema)) {
+    dbTables
+  } else {
+    listTables(con, schema = vocabularySchema)
+  }
+  if (is.null(cdmVersion)) {
+    versions <- omopgenerics::supportedCdmVersions
+    allTables <- unique(unlist(lapply(versions, omopgenerics::omopTables)))
+    allVocabularyTables <- unique(unlist(lapply(versions, function(v) tblGroup("vocab", cdmVersion = v))))
+    candidates <- function(available, expected, schema) {
+      selected <- expected[expected %in% tolower(available)]
+      selected <- validateCdmTableCase(dbTables = available, omopTables = selected)
+      purrr::map(selected, function(nm) dplyr::tbl(src = src, schema = schema, name = nm)) %>%
+        rlang::set_names(tolower(selected))
+    }
+    discoveryTables <- c(
+      candidates(dbTables, setdiff(allTables, allVocabularyTables), cdmSchema),
+      candidates(vocabularyDbTables, allVocabularyTables, vocabularySchema)
+    )
+    cdmVersion <- omopgenerics::guessCdmVersion(discoveryTables)
+    if (is.na(cdmVersion)) {
+      versions <- versions[order(package_version(versions))]
+      tableVersions <- lapply(versions, omopgenerics::omopTables)
+      introduced <- vapply(names(discoveryTables), function(nm) {
+        match(TRUE, vapply(tableVersions, function(tables) nm %in% tables, logical(1)))
+      }, integer(1))
+      cdmVersion <- versions[max(c(1L, introduced), na.rm = TRUE)]
+    }
+    checkmate::assert_choice(cdmVersion, choices = omopgenerics::supportedCdmVersions)
+  }
+
+  # Read the tables belonging to the resolved version.
+  tableCdmVersion <- cdmVersion
   vocabularyTables <- tblGroup("vocab", cdmVersion = tableCdmVersion)
   expectedOmopTables <- omopgenerics::omopTables(tableCdmVersion)
   nonVocabularyTables <- setdiff(expectedOmopTables, vocabularyTables)
-  dbTables <- listTables(con, schema = cdmSchema)
   cdm_tables <- expectedOmopTables
   cdm_tables <- cdm_tables[which(
     cdm_tables %in% tolower(dbTables) &
@@ -185,7 +222,6 @@ cdmFromCon <- function(con,
     rlang::set_names(tolower(cdm_tables))
 
   if (!identical(vocabularySchema, cdmSchema)) {
-    vocabularyDbTables <- listTables(con, schema = vocabularySchema)
     vocabulary_tables <- vocabularyTables[which(vocabularyTables %in% tolower(vocabularyDbTables))]
     vocabulary_tables <- validateCdmTableCase(
       dbTables = vocabularyDbTables,

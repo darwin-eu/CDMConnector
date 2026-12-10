@@ -289,7 +289,7 @@ if (Sys.getenv("CI_TEST_DB") == "") {
 
   } else {
   checkmate::assert_choice(Sys.getenv("CI_TEST_DB"), choices = ciTestDbs)
-  dbToTest <- Sys.getenv("CI_TEST_DB")
+  dbToTest <- setdiff(Sys.getenv("CI_TEST_DB"), "snowflake") # disable because of authentication issue
   print(paste("running CI tests on ", dbToTest))
 }
 

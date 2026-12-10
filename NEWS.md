@@ -1,3 +1,8 @@
+# CDMConnector 2.9.0
+
+- cdmFromCon does not add episode table even when it is present (#639)
+- Cleanup test tables (#643)
+
 # CDMConnector 2.8.1
 
 - Eunomia support for OMOP CDM 5.5 (#632)

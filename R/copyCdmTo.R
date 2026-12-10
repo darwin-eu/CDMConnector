@@ -63,7 +63,8 @@ copyCdmTo <- function(con, cdm, schema, overwrite = FALSE) {
 
   # create cdm object
   newCdm <- omopgenerics::newCdmReference(
-    tables = cdmTables, cdmName = omopgenerics::cdmName(cdm)
+    tables = cdmTables, cdmName = omopgenerics::cdmName(cdm),
+    cdmVersion = omopgenerics::cdmVersion(cdm)
   )
 
   for (i in seq_along(tables_to_copy)) {

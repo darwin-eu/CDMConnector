@@ -35,7 +35,11 @@ included in the CDM object.}
 
 \item{cdmVersion}{The version of the OMOP CDM. Can be "5.3", "5.4", "5.5" or
 NULL (default). If NULL we will attempt to automatically determine the cdm
-version using the cdm_source table and heuristics.}
+version using the cdm_source table and heuristics before selecting tables.
+If the structure is ambiguous, uses the earliest version that introduced
+the newest discovered OMOP table, or "5.3" if no tables identify a later
+version. Set this explicitly when the cdm_source version is missing and the
+inferred version is not correct.}
 
 \item{cdmName}{The name of the CDM. If NULL (default) the cdm_source_name
 .  field in the CDM_SOURCE table will be used.}

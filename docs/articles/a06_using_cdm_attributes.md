@@ -61,7 +61,7 @@ the cdm reference.
 ``` r
 
 cdmCon(cdm)
-#> <duckdb_connection 3bf90 driver=<duckdb_driver dbdir='/private/var/folders/wm/s6fjrtt53ld72z03p47nkdvr0000gn/T/RtmpJIKFWY/file5471a057077.duckdb' read_only=FALSE bigint=numeric>>
+#> <duckdb_connection 76b20 driver=<duckdb_driver dbdir='/private/var/folders/wm/s6fjrtt53ld72z03p47nkdvr0000gn/T/RtmpF8Om5I/file2baa4bcb8a2e.duckdb' read_only=FALSE bigint=numeric>>
 ```
 
 This can be useful, for example, if we want to make use of DBI functions

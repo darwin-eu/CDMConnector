@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CDMConnector</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.8.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,7 +93,11 @@ included in the CDM object.</p></dd>
 <dt id="arg-cdmversion">cdmVersion<a class="anchor" aria-label="anchor" href="#arg-cdmversion"></a></dt>
 <dd><p>The version of the OMOP CDM. Can be "5.3", "5.4", "5.5" or
 NULL (default). If NULL we will attempt to automatically determine the cdm
-version using the cdm_source table and heuristics.</p></dd>
+version using the cdm_source table and heuristics before selecting tables.
+If the structure is ambiguous, uses the earliest version that introduced
+the newest discovered OMOP table, or "5.3" if no tables identify a later
+version. Set this explicitly when the cdm_source version is missing and the
+inferred version is not correct.</p></dd>
 
 
 <dt id="arg-cdmname">cdmName<a class="anchor" aria-label="anchor" href="#arg-cdmname"></a></dt>
