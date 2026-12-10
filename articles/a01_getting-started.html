@@ -132,16 +132,16 @@ the example datasets available run <code><a href="../reference/exampleDatasets.h
 <span></span>
 <span><span class="va">con</span> <span class="op">&lt;-</span> <span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbConnect.html" class="external-link">dbConnect</a></span><span class="op">(</span><span class="fu">duckdb</span><span class="fu">::</span><span class="fu"><a href="https://r.duckdb.org/reference/duckdb.html" class="external-link">duckdb</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu"><a href="../reference/eunomiaDir.html">eunomiaDir</a></span><span class="op">(</span><span class="st">"GiBleed"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; duckdb keeps downloaded extensions and secrets in a temporary directory:</span></span>
-<span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> /tmp/RtmpXjnLvu/duckdb</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> /tmp/RtmpClClBx/duckdb</span></span>
 <span><span class="co">#&gt; This is removed when the R session ends.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">•</span> Extensions are re-downloaded each session.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">•</span> Secrets are lost.</span></span>
 <span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).</span></span>
 <span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).</span></span>
 <span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> See ?duckdb_storage for details and alternatives.</span></span>
-<span><span class="co">#&gt; Creating CDM database /tmp/RtmpXjnLvu/GiBleed_5.3.zip</span></span>
+<span><span class="co">#&gt; Creating CDM database /tmp/RtmpClClBx/GiBleed_5.3.zip</span></span>
 <span><span class="co">#&gt; duckdb keeps downloaded extensions and secrets in a temporary directory:</span></span>
-<span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> /tmp/RtmpXjnLvu/duckdb</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> /tmp/RtmpClClBx/duckdb</span></span>
 <span><span class="co">#&gt; This is removed when the R session ends.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">•</span> Extensions are re-downloaded each session.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">•</span> Secrets are lost.</span></span>
@@ -196,7 +196,7 @@ identify the CDM in output files.</p>
 <span><span class="co">#&gt; • <span style="font-weight: bold;">other tables:</span> -</span></span>
 <span><span class="va">cdm</span><span class="op">$</span><span class="va">observation_period</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A query:  ?? x 5</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1021-aws:R 4.6.2//tmp/RtmpXjnLvu/file213c2067fcfc.duckdb]</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1018-aws:R 4.6.2//tmp/RtmpClClBx/file23b44b74330b.duckdb]</span></span></span>
 <span><span class="co">#&gt;    observation_period_id person_id observation_period_s…¹ observation_period_e…²</span></span>
 <span><span class="co">#&gt;                    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>                </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>                     6         6 1963-12-31             2007-02-06            </span></span>
@@ -434,7 +434,7 @@ Typically this should be a separate schema from the “cdm_schema”.</p>
 <span></span>
 <span><span class="va">drugs</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A query:  ?? x 11</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1021-aws:R 4.6.2//tmp/RtmpXjnLvu/file213c2067fcfc.duckdb]</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1018-aws:R 4.6.2//tmp/RtmpClClBx/file23b44b74330b.duckdb]</span></span></span>
 <span><span class="co">#&gt;    drug_concept_id     n concept_name   domain_id vocabulary_id concept_class_id</span></span>
 <span><span class="co">#&gt;              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>        40<span style="text-decoration: underline;">213</span>201   708 pneumococcal … Drug      CVX           CVX             </span></span>
@@ -587,16 +587,16 @@ number of persons and events.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3,892 × 8</span></span></span>
 <span><span class="co">#&gt;    person_id observation_concept_id start_date end_date   type_concept_id domain</span></span>
 <span><span class="co">#&gt;        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>       334                 <span style="text-decoration: underline;">260</span>139 1963-11-22 1963-12-06           <span style="text-decoration: underline;">32</span>020 condi…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>       334                 <span style="text-decoration: underline;">372</span>328 1939-04-02 1939-05-10           <span style="text-decoration: underline;">32</span>020 condi…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>       334                 <span style="text-decoration: underline;">372</span>328 1983-08-17 1985-05-15           <span style="text-decoration: underline;">32</span>020 condi…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>       430                4<span style="text-decoration: underline;">112</span>343 1991-05-06 1991-05-15           <span style="text-decoration: underline;">32</span>020 condi…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>       334                 <span style="text-decoration: underline;">378</span>419 2010-07-14 <span style="color: #BB0000;">NA</span>                   <span style="text-decoration: underline;">32</span>020 condi…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>       596                  <span style="text-decoration: underline;">28</span>060 1952-07-09 1952-07-20           <span style="text-decoration: underline;">32</span>020 condi…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>       596                4<span style="text-decoration: underline;">043</span>241 2001-03-06 <span style="color: #BB0000;">NA</span>                   <span style="text-decoration: underline;">32</span>020 condi…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>       550                 <span style="text-decoration: underline;">378</span>419 1996-10-16 <span style="color: #BB0000;">NA</span>                   <span style="text-decoration: underline;">32</span>020 condi…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>       596                4<span style="text-decoration: underline;">113</span>008 1982-09-21 1982-10-05           <span style="text-decoration: underline;">32</span>020 condi…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>         2                4<span style="text-decoration: underline;">146</span>173 1960-08-14 1960-09-13           <span style="text-decoration: underline;">32</span>020 condi…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>      <span style="text-decoration: underline;">2</span>333                3<span style="text-decoration: underline;">006</span>322 1945-01-18 1945-01-18            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>      <span style="text-decoration: underline;">1</span>162               40<span style="text-decoration: underline;">758</span>406 1963-01-19 1963-01-19            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>       445                4<span style="text-decoration: underline;">024</span>958 1929-08-21 1929-08-21            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>      <span style="text-decoration: underline;">2</span>333                3<span style="text-decoration: underline;">004</span>501 1978-05-19 1978-05-19            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>      <span style="text-decoration: underline;">2</span>333                3<span style="text-decoration: underline;">045</span>716 1978-05-19 1978-05-19            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>      <span style="text-decoration: underline;">4</span>976                4<span style="text-decoration: underline;">024</span>958 1970-08-16 1970-08-16            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>      <span style="text-decoration: underline;">3</span>553                3<span style="text-decoration: underline;">006</span>322 1937-11-21 1937-11-21            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>      <span style="text-decoration: underline;">2</span>821               40<span style="text-decoration: underline;">758</span>406 1921-08-30 1921-08-30            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>      <span style="text-decoration: underline;">2</span>739                3<span style="text-decoration: underline;">006</span>322 1960-03-25 1960-03-25            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>         2                3<span style="text-decoration: underline;">011</span>505 1992-10-13 1992-10-13            <span style="text-decoration: underline;">5</span>001 measu…</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 3,882 more rows</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 2 more variables: observation_concept_name &lt;chr&gt;, type_concept_name &lt;chr&gt;</span></span></span></code></pre></div>
 <div class="section level3">
