@@ -67,16 +67,16 @@ exampleDatasets()
 
 con <- DBI::dbConnect(duckdb::duckdb(), eunomiaDir("GiBleed"))
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmpn8Xido/duckdb
+#> ℹ /tmp/RtmpXjnLvu/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
 #> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
 #> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 #> ℹ See ?duckdb_storage for details and alternatives.
-#> Creating CDM database /tmp/Rtmpn8Xido/GiBleed_5.3.zip
+#> Creating CDM database /tmp/RtmpXjnLvu/GiBleed_5.3.zip
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmpn8Xido/duckdb
+#> ℹ /tmp/RtmpXjnLvu/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -137,7 +137,7 @@ cdm
 #> • other tables: -
 cdm$observation_period
 #> # A query:  ?? x 5
-#> # Database: DuckDB 2.0.0 [unknown@Linux 7.0.0-1017-azure:R 4.6.2//tmp/Rtmpn8Xido/file201a231bccba.duckdb]
+#> # Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1021-aws:R 4.6.2//tmp/RtmpXjnLvu/file213c2067fcfc.duckdb]
 #>    observation_period_id person_id observation_period_s…¹ observation_period_e…²
 #>                    <int>     <int> <date>                 <date>                
 #>  1                     6         6 1963-12-31             2007-02-06            
@@ -381,9 +381,6 @@ Typically this should be a separate schema from the “cdm_schema”.
 DBI::dbExecute(con, "create schema scratch;")
 #> [1] 0
 cdm <- cdmFromCon(con, cdmName = "eunomia", cdmSchema = "main", writeSchema = "scratch")
-#> Note: method with signature 'DBIConnection#Id' chosen for function 'dbExistsTable',
-#>  target signature 'duckdb_connection#Id'.
-#>  "duckdb_connection#ANY" would also be valid
 ```
 
 ``` r
@@ -404,7 +401,7 @@ drugs %>% show_query()
 
 drugs
 #> # A query:  ?? x 11
-#> # Database: DuckDB 2.0.0 [unknown@Linux 7.0.0-1017-azure:R 4.6.2//tmp/Rtmpn8Xido/file201a231bccba.duckdb]
+#> # Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1021-aws:R 4.6.2//tmp/RtmpXjnLvu/file213c2067fcfc.duckdb]
 #>    drug_concept_id     n concept_name   domain_id vocabulary_id concept_class_id
 #>              <int> <dbl> <chr>          <chr>     <chr>         <chr>           
 #>  1        40213201   708 pneumococcal … Drug      CVX           CVX             
@@ -575,16 +572,16 @@ cdmFlatten(cdm_pneumonia,
 #> # A tibble: 3,892 × 8
 #>    person_id observation_concept_id start_date end_date   type_concept_id domain
 #>        <int>                  <int> <date>     <date>               <int> <chr> 
-#>  1       419                 260139 1987-03-08 1987-03-22           32020 condi…
-#>  2       334                4027663 1962-05-29 NA                   32020 condi…
-#>  3       334               40481087 1938-02-25 1938-03-11           32020 condi…
-#>  4       430                4112343 2008-04-30 2008-05-11           32020 condi…
-#>  5       596               40481087 1978-12-21 1979-01-11           32020 condi…
-#>  6       507                 378419 2010-09-17 NA                   32020 condi…
-#>  7       550               40481087 1954-11-20 1954-12-11           32020 condi…
-#>  8         2                 372328 1921-06-04 1921-08-09           32020 condi…
-#>  9       334                 260139 1982-08-25 1982-09-02           32020 condi…
-#> 10       507               40481087 1963-07-13 1963-07-27           32020 condi…
+#>  1       334                 260139 1963-11-22 1963-12-06           32020 condi…
+#>  2       334                 372328 1939-04-02 1939-05-10           32020 condi…
+#>  3       334                 372328 1983-08-17 1985-05-15           32020 condi…
+#>  4       430                4112343 1991-05-06 1991-05-15           32020 condi…
+#>  5       334                 378419 2010-07-14 NA                   32020 condi…
+#>  6       596                  28060 1952-07-09 1952-07-20           32020 condi…
+#>  7       596                4043241 2001-03-06 NA                   32020 condi…
+#>  8       550                 378419 1996-10-16 NA                   32020 condi…
+#>  9       596                4113008 1982-09-21 1982-10-05           32020 condi…
+#> 10         2                4146173 1960-08-14 1960-09-13           32020 condi…
 #> # ℹ 3,882 more rows
 #> # ℹ 2 more variables: observation_concept_name <chr>, type_concept_name <chr>
 ```

@@ -1,6 +1,17 @@
 # Changelog
 
+## CDMConnector 2.9.0
+
+CRAN release: 2026-12-04
+
+- cdmFromCon does not add episode table even when it is present
+  ([\#639](https://github.com/darwin-eu/CDMConnector/issues/639))
+- Cleanup test tables
+  ([\#643](https://github.com/darwin-eu/CDMConnector/issues/643))
+
 ## CDMConnector 2.8.1
+
+CRAN release: 2026-11-02
 
 - Eunomia support for OMOP CDM 5.5
   ([\#632](https://github.com/darwin-eu/CDMConnector/issues/632))
